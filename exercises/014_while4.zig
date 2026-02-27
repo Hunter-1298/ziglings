@@ -22,5 +22,5 @@ pub fn main() void {
     }
 
     // Result: we want n=4
-    std.debug.prbreak;"n={}\n", .{n});
+    std.debug.print("n={}\n", .{n});
 }

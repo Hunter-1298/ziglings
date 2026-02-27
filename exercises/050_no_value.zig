@@ -9,18 +9,14 @@
 // Zig has at least four ways of expressing "no value":
 //
 // * undefined
-//
 //       var foo: u8 = undefined;
-//
 //       "undefined" should not be thought of as a value, but as a way
 //       of telling the compiler that you are not assigning a value
 //       _yet_. Any type may be set to undefined, but attempting
 //       to read or use that value is _always_ a mistake.
 //
 // * null
-//
 //       var foo: ?u8 = null;
-//
 //       The "null" primitive value _is_ a value that means "no value".
 //       This is typically used with optional types as with the ?u8
 //       shown above. When foo equals null, that's not a value of type
@@ -29,7 +25,6 @@
 // * error
 //
 //       var foo: MyError!u8 = BadError;
-//
 //       Errors are _very_ similar to nulls. They _are_ a value, but
 //       they usually indicate that the "real value" you were looking
 //       for does not exist. Instead, you have an error. The example
@@ -38,9 +33,7 @@
 //       when it's set to an error!
 //
 // * void
-//
 //       var foo: void = {};
-//
 //       "void" is a _type_, not a value. It is the most popular of the
 //       Zero Bit Types (those types which take up absolutely no space
 //       and have only a semantic value). When compiled to executable
@@ -65,20 +58,22 @@ const std = @import("std");
 const Err = error{Cthulhu};
 
 pub fn main() void {
-    var first_line1: *const [16]u8 = ???;
+    var first_line1: *const [16]u8 = undefined;
     first_line1 = "That is not dead";
 
-    var first_line2: Err!*const [21]u8 = ???;
+    var first_line2: Err!*const [21]u8 = undefined;
     first_line2 = "which can eternal lie";
 
     // Note we need the "{!s}" format for the error union string.
     std.debug.print("{s} {!s} / ", .{ first_line1, first_line2 });
 
-    printSecondLine();
+    printSecondLine() catch |err| {
+        std.debug.print("Error:{}", .{err});
+    };
 }
 
-fn printSecondLine() ??? {
-    var second_line2: ?*const [18]u8 = ???;
+fn printSecondLine() Err!void {
+    var second_line2: ?*const [18]u8 = undefined;
     second_line2 = "even death may die";
 
     std.debug.print("And with strange aeons {s}.\n", .{second_line2.?});
